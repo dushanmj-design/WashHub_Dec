@@ -63,6 +63,7 @@ export default function App() {
     smsMessage?: string;
     smsMask?: string;
     smsServerRef?: string;
+    smsEnvironment?: 'live' | 'sandbox';
     status: string;
   } | null>(null);
   const [isOffline, setIsOffline] = useState(!navigator.onLine);
@@ -515,6 +516,7 @@ const handleOrderIntake = async (orderData: {
           smsMessage: result.sms_message,
           smsMask: result.sms_mask,
           smsServerRef: result.sms_server_ref,
+          smsEnvironment: result.sms_environment,
           status: statusDisplay
         });
       }
@@ -723,7 +725,12 @@ const handleOrderIntake = async (orderData: {
 
                     <div className="pt-2 flex items-center justify-between text-xs border-t border-slate-200">
                       <span className="text-slate-500 font-semibold">SMS Status:</span>
-                      {scanSuccessDetails.smsSent ? (
+                      {scanSuccessDetails.smsSent && scanSuccessDetails.smsEnvironment === 'sandbox' ? (
+                        <span className="font-extrabold text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-lg flex items-center gap-1.5 shadow-xs">
+                          <AlertTriangle className="h-4 w-4 text-amber-600" />
+                          SANDBOX ONLY (NOT SENT)
+                        </span>
+                      ) : scanSuccessDetails.smsSent ? (
                         <span className="font-extrabold text-emerald-700 bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-lg flex items-center gap-1.5 shadow-xs">
                           <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                           SMS SENT TO PHONE (SMSGo)

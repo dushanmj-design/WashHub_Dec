@@ -19,7 +19,7 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
   const [btStatus, setBtStatus] = useState<string | null>(null);
   const [isPrinting, setIsPrinting] = useState(false);
   const [cutterFeedMm, setCutterFeedMm] = useState<number>(75);
-  const [printZoomScale, setPrintZoomScale] = useState<number>(1.15);
+  const [printZoomScale, setPrintZoomScale] = useState<number>(1.0);
 
   useEffect(() => {
     const saved = getSavedNetworkPrinter();
@@ -233,7 +233,7 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
     }
   };
 
-  // 1. CUSTOMER RECEIPT (80mm Full-Width Spread & High Clarity)
+  // 1. CUSTOMER RECEIPT (True 80mm / 72mm Printable Width — Zero Clipping)
   const renderCustomerReceipt = () => {
     const deliveryDate = orderDetails.order_metadata?.delivery_date || '-';
 
@@ -247,176 +247,170 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
           backgroundColor: '#ffffff',
           color: '#000000',
           fontFamily: 'Arial, Helvetica, sans-serif',
-          padding: '2px 4px',
+          padding: '4px 6px',
           margin: '0 auto'
         }}
       >
         {/* Brand Header */}
-        <div style={{ textAlign: 'center', paddingBottom: '6px', borderBottom: '3.5px solid #000000' }}>
-          <h1 style={{ margin: 0, fontSize: '34px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1px', lineHeight: 1.1 }}>
+        <div style={{ textAlign: 'center', paddingBottom: '5px', borderBottom: '2.5px solid #000000' }}>
+          <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.5px', lineHeight: 1.1 }}>
             {(payload.shopName || 'WashHub').replace(/wash\s*bay/gi, 'WashHub')}
           </h1>
-          <div style={{ fontSize: '15px', fontWeight: 'bold', fontStyle: 'italic', marginTop: '4px', color: '#111827' }}>
+          <div style={{ fontSize: '10.5px', fontWeight: 'bold', fontStyle: 'italic', marginTop: '3px', color: '#111827' }}>
             We do your laundry right - all day every day
           </div>
-          <div style={{ fontSize: '14px', fontWeight: 'bold', color: '#1f2937', marginTop: '3px' }}>
+          <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#1f2937', marginTop: '2px' }}>
             101/C, Galle Road, Mount Lavinia
           </div>
         </div>
 
-        {/* Bill Number & Badge Header - Full 100% Width */}
-        <table style={{ width: '100%', borderCollapse: 'collapse', borderBottom: '3px solid #000000', margin: '5px 0', padding: '3px 0' }}>
+        {/* Bill Number & Badge Header */}
+        <table style={{ width: '100%', borderCollapse: 'collapse', borderBottom: '2px solid #000000', margin: '4px 0' }}>
           <tbody>
             <tr>
-              <td style={{ textAlign: 'left', verticalAlign: 'middle', width: '50%' }}>
-                <span style={{ backgroundColor: '#000000', color: '#ffffff', padding: '5px 10px', fontSize: '15px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.5px', display: 'inline-block' }}>
+              <td style={{ textAlign: 'left', verticalAlign: 'middle', padding: '4px 0' }}>
+                <span style={{ backgroundColor: '#000000', color: '#ffffff', padding: '3px 6px', fontSize: '10.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.3px', display: 'inline-block', whiteSpace: 'nowrap' }}>
                   CUSTOMER RECEIPT
                 </span>
               </td>
-              <td style={{ textAlign: 'right', verticalAlign: 'middle', width: '50%' }}>
-                <span style={{ fontSize: '16px', fontWeight: 900, textTransform: 'uppercase', marginRight: '4px' }}>Bill #</span>
-                <span style={{ fontSize: '34px', fontWeight: 900, letterSpacing: '1px' }}>{billNumber}</span>
+              <td style={{ textAlign: 'right', verticalAlign: 'middle', padding: '4px 0', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: '11px', fontWeight: 900, textTransform: 'uppercase', marginRight: '3px' }}>BILL #</span>
+                <span style={{ fontSize: '20px', fontWeight: 900, letterSpacing: '0.5px' }}>{billNumber}</span>
               </td>
             </tr>
           </tbody>
         </table>
 
-        {/* Customer & Order Metadata Section - Spread Across Full Width */}
-        <table style={{ width: '100%', borderCollapse: 'collapse', borderBottom: '2.5px solid #000000', marginBottom: '5px', paddingBottom: '4px', fontSize: '15px' }}>
+        {/* Customer & Order Metadata Section */}
+        <table style={{ width: '100%', borderCollapse: 'collapse', borderBottom: '2px solid #000000', marginBottom: '4px', fontSize: '11.5px' }}>
           <tbody>
             <tr>
-              <td style={{ width: '38%', fontWeight: 900, color: '#111827', padding: '3px 0' }}>Customer Name</td>
+              <td style={{ width: '36%', fontWeight: 900, color: '#111827', padding: '2px 0', whiteSpace: 'nowrap' }}>Customer Name</td>
               <td style={{ width: '4%', fontWeight: 900 }}>:</td>
-              <td style={{ width: '58%', fontWeight: 900, textTransform: 'uppercase', fontSize: '17px', padding: '3px 0' }}>{customerName}</td>
+              <td style={{ width: '60%', fontWeight: 900, textTransform: 'uppercase', fontSize: '12.5px', padding: '2px 0', wordBreak: 'break-word' }}>{customerName}</td>
             </tr>
             <tr>
-              <td style={{ width: '38%', fontWeight: 900, color: '#111827', padding: '3px 0' }}>Contact #</td>
+              <td style={{ width: '36%', fontWeight: 900, color: '#111827', padding: '2px 0', whiteSpace: 'nowrap' }}>Contact #</td>
               <td style={{ width: '4%', fontWeight: 900 }}>:</td>
-              <td style={{ width: '58%', fontWeight: 900, fontSize: '16px', padding: '3px 0' }}>{customerPhone}</td>
+              <td style={{ width: '60%', fontWeight: 900, fontSize: '12px', padding: '2px 0' }}>{customerPhone}</td>
             </tr>
             <tr>
-              <td style={{ width: '38%', fontWeight: 'bold', color: '#1f2937', padding: '3px 0' }}>Date</td>
+              <td style={{ width: '36%', fontWeight: 'bold', color: '#1f2937', padding: '2px 0', whiteSpace: 'nowrap' }}>Date</td>
               <td style={{ width: '4%', fontWeight: 'bold' }}>:</td>
-              <td style={{ width: '58%', fontWeight: 'bold', fontSize: '14px', padding: '3px 0' }}>{inDate} {inTime}</td>
+              <td style={{ width: '60%', fontWeight: 'bold', fontSize: '11px', padding: '2px 0' }}>{inDate} {inTime}</td>
             </tr>
             <tr>
-              <td style={{ width: '38%', fontWeight: 900, color: '#111827', padding: '3px 0' }}>Weight</td>
+              <td style={{ width: '36%', fontWeight: 900, color: '#111827', padding: '2px 0', whiteSpace: 'nowrap' }}>Weight</td>
               <td style={{ width: '4%', fontWeight: 900 }}>:</td>
-              <td style={{ width: '58%', fontWeight: 900, fontSize: '17px', padding: '3px 0' }}>
-                Kg {weightDisplay} {qtyDisplay ? <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#374151' }}>({qtyDisplay} pcs)</span> : ''}
+              <td style={{ width: '60%', fontWeight: 900, fontSize: '12.5px', padding: '2px 0' }}>
+                Kg {weightDisplay} {qtyDisplay ? <span style={{ fontSize: '10.5px', fontWeight: 'bold', color: '#374151' }}>({qtyDisplay} pcs)</span> : ''}
               </td>
             </tr>
           </tbody>
         </table>
 
         {/* Middle Section: Status / Delivery Box (Left) & Services Table (Right) */}
-        <table style={{ width: '100%', borderCollapse: 'collapse', borderBottom: '2.5px solid #000000', marginBottom: '5px' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', borderBottom: '2px solid #000000', marginBottom: '4px' }}>
           <tbody>
             <tr>
               {/* Left Column: Status & Delivery Box & Packaging */}
-              <td style={{ width: '48%', verticalAlign: 'top', paddingRight: '5px' }}>
-                <div style={{ fontSize: '13px', fontWeight: 900, textTransform: 'uppercase', color: '#111827', marginBottom: '3px' }}>
+              <td style={{ width: '42%', verticalAlign: 'top', paddingRight: '4px', paddingBottom: '4px' }}>
+                <div style={{ fontSize: '10px', fontWeight: 900, textTransform: 'uppercase', color: '#111827', marginBottom: '2px' }}>
                   STATUS
                 </div>
-                {/* Delivery Date Framed Box */}
-                <div style={{ border: '2.5px solid #000000', borderRadius: '3px', overflow: 'hidden', textAlign: 'center' }}>
-                  <div style={{ backgroundColor: '#000000', color: '#ffffff', fontSize: '12px', fontWeight: 900, padding: '3px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                <div style={{ border: '2px solid #000000', borderRadius: '2px', overflow: 'hidden', textAlign: 'center' }}>
+                  <div style={{ backgroundColor: '#000000', color: '#ffffff', fontSize: '9px', fontWeight: 900, padding: '2px', textTransform: 'uppercase', letterSpacing: '0.3px' }}>
                     DELIVERY DATE
                   </div>
-                  <div style={{ padding: '6px 3px', fontSize: '16px', fontWeight: 900, backgroundColor: '#f9fafb' }}>
+                  <div style={{ padding: '4px 2px', fontSize: '12px', fontWeight: 900, backgroundColor: '#f9fafb' }}>
                     {deliveryDate}
                   </div>
                 </div>
 
                 {/* Checkboxes: Fold / Hanger */}
-                <div style={{ marginTop: '8px', fontSize: '14px', fontWeight: 900 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span>
-                      Fold <span style={{ display: 'inline-block', border: '2px solid #000000', width: '18px', height: '18px', textAlign: 'center', lineHeight: '16px', fontWeight: 900, fontSize: '14px' }}>{isFold ? '✓' : ''}</span>
+                <div style={{ marginTop: '5px', fontSize: '10.5px', fontWeight: 900 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}>
+                    <span style={{ whiteSpace: 'nowrap' }}>
+                      Fold <span style={{ display: 'inline-block', border: '1.5px solid #000000', width: '13px', height: '13px', textAlign: 'center', lineHeight: '11px', fontWeight: 900, fontSize: '10px' }}>{isFold ? '✓' : ''}</span>
                     </span>
-                    <span>
-                      Hanger <span style={{ display: 'inline-block', border: '2px solid #000000', width: '18px', height: '18px', textAlign: 'center', lineHeight: '16px', fontWeight: 900, fontSize: '14px' }}>{isHanger ? '✓' : ''}</span>
+                    <span style={{ whiteSpace: 'nowrap' }}>
+                      Hanger <span style={{ display: 'inline-block', border: '1.5px solid #000000', width: '13px', height: '13px', textAlign: 'center', lineHeight: '11px', fontWeight: 900, fontSize: '10px' }}>{isHanger ? '✓' : ''}</span>
                     </span>
                   </div>
-                  <div style={{ marginTop: '5px', fontSize: '12px', color: '#1f2937', fontWeight: 'bold' }}>
-                    Hanger Rec <span style={{ display: 'inline-block', border: '1.5px solid #000000', width: '18px', height: '18px', textAlign: 'center', lineHeight: '16px', fontWeight: 900, fontSize: '12px' }}>{hangerQty > 0 ? hangerQty : ''}</span>
+                  <div style={{ marginTop: '4px', fontSize: '9.5px', color: '#1f2937', fontWeight: 'bold' }}>
+                    Hanger Rec <span style={{ display: 'inline-block', border: '1.5px solid #000000', width: '14px', height: '14px', textAlign: 'center', lineHeight: '12px', fontWeight: 900, fontSize: '9.5px' }}>{hangerQty > 0 ? hangerQty : ''}</span>
                   </div>
                 </div>
               </td>
 
               {/* Right Column: Wash / Dry / Iron / D/C outline boxes */}
-              <td style={{ width: '52%', verticalAlign: 'top', paddingLeft: '5px' }}>
+              <td style={{ width: '58%', verticalAlign: 'top', paddingLeft: '4px', paddingBottom: '4px' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <tbody>
-                    {/* Wash & Dry Row */}
                     {hasWashDry && (
                       <tr>
-                        <td style={{ fontSize: '14px', fontWeight: 900, padding: '3px 0' }}>
-                          Wash &amp; Dry <span style={{ display: 'inline-block', border: '2px solid #000000', width: '18px', height: '18px', textAlign: 'center', lineHeight: '15px', fontWeight: 900, fontSize: '14px' }}>✓</span>
+                        <td style={{ fontSize: '10.5px', fontWeight: 900, padding: '2px 0', whiteSpace: 'nowrap' }}>
+                          Wash&amp;Dry <span style={{ display: 'inline-block', border: '1.5px solid #000000', width: '13px', height: '13px', textAlign: 'center', lineHeight: '11px', fontWeight: 900, fontSize: '10px' }}>✓</span>
                         </td>
-                        <td style={{ textAlign: 'right', padding: '3px 0' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 900, marginRight: '3px' }}>Rs.</span>
-                          <span style={{ display: 'inline-block', border: '2px solid #000000', minWidth: '78px', padding: '3px 5px', textAlign: 'right', fontWeight: 900, fontSize: '15px', backgroundColor: '#f9fafb' }}>
+                        <td style={{ textAlign: 'right', padding: '2px 0', whiteSpace: 'nowrap' }}>
+                          <span style={{ fontSize: '9.5px', fontWeight: 900, marginRight: '2px' }}>Rs.</span>
+                          <span style={{ display: 'inline-block', border: '1.5px solid #000000', minWidth: '52px', padding: '2px 3px', textAlign: 'right', fontWeight: 900, fontSize: '11px', backgroundColor: '#f9fafb' }}>
                             {orderDetails.billing?.wash_dry_amount ? orderDetails.billing.wash_dry_amount.toFixed(2) : '-'}
                           </span>
                         </td>
                       </tr>
                     )}
 
-                    {/* Wash Row */}
                     {hasWash && (
                       <tr>
-                        <td style={{ fontSize: '14px', fontWeight: 900, padding: '3px 0' }}>
-                          Wash <span style={{ display: 'inline-block', border: '2px solid #000000', width: '18px', height: '18px', textAlign: 'center', lineHeight: '15px', fontWeight: 900, fontSize: '14px' }}>✓</span>
+                        <td style={{ fontSize: '10.5px', fontWeight: 900, padding: '2px 0', whiteSpace: 'nowrap' }}>
+                          Wash <span style={{ display: 'inline-block', border: '1.5px solid #000000', width: '13px', height: '13px', textAlign: 'center', lineHeight: '11px', fontWeight: 900, fontSize: '10px' }}>✓</span>
                         </td>
-                        <td style={{ textAlign: 'right', padding: '3px 0' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 900, marginRight: '3px' }}>Rs.</span>
-                          <span style={{ display: 'inline-block', border: '2px solid #000000', minWidth: '78px', padding: '3px 5px', textAlign: 'right', fontWeight: 900, fontSize: '15px', backgroundColor: '#f9fafb' }}>
+                        <td style={{ textAlign: 'right', padding: '2px 0', whiteSpace: 'nowrap' }}>
+                          <span style={{ fontSize: '9.5px', fontWeight: 900, marginRight: '2px' }}>Rs.</span>
+                          <span style={{ display: 'inline-block', border: '1.5px solid #000000', minWidth: '52px', padding: '2px 3px', textAlign: 'right', fontWeight: 900, fontSize: '11px', backgroundColor: '#f9fafb' }}>
                             {orderDetails.billing?.wash_amount > 0 ? orderDetails.billing.wash_amount.toFixed(2) : '-'}
                           </span>
                         </td>
                       </tr>
                     )}
 
-                    {/* Dry Row */}
                     {hasDry && (
                       <tr>
-                        <td style={{ fontSize: '14px', fontWeight: 900, padding: '3px 0' }}>
-                          Dry <span style={{ display: 'inline-block', border: '2px solid #000000', width: '18px', height: '18px', textAlign: 'center', lineHeight: '15px', fontWeight: 900, fontSize: '14px' }}>✓</span>
+                        <td style={{ fontSize: '10.5px', fontWeight: 900, padding: '2px 0', whiteSpace: 'nowrap' }}>
+                          Dry <span style={{ display: 'inline-block', border: '1.5px solid #000000', width: '13px', height: '13px', textAlign: 'center', lineHeight: '11px', fontWeight: 900, fontSize: '10px' }}>✓</span>
                         </td>
-                        <td style={{ textAlign: 'right', padding: '3px 0' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 900, marginRight: '3px' }}>Rs.</span>
-                          <span style={{ display: 'inline-block', border: '2px solid #000000', minWidth: '78px', padding: '3px 5px', textAlign: 'right', fontWeight: 900, fontSize: '15px', backgroundColor: '#f9fafb' }}>
+                        <td style={{ textAlign: 'right', padding: '2px 0', whiteSpace: 'nowrap' }}>
+                          <span style={{ fontSize: '9.5px', fontWeight: 900, marginRight: '2px' }}>Rs.</span>
+                          <span style={{ display: 'inline-block', border: '1.5px solid #000000', minWidth: '52px', padding: '2px 3px', textAlign: 'right', fontWeight: 900, fontSize: '11px', backgroundColor: '#f9fafb' }}>
                             {orderDetails.billing?.dry_amount > 0 ? orderDetails.billing.dry_amount.toFixed(2) : '-'}
                           </span>
                         </td>
                       </tr>
                     )}
 
-                    {/* Iron Row */}
                     {hasIron && (
                       <tr>
-                        <td style={{ fontSize: '14px', fontWeight: 900, padding: '3px 0' }}>
-                          Iron <span style={{ display: 'inline-block', border: '2px solid #000000', width: '18px', height: '18px', textAlign: 'center', lineHeight: '15px', fontWeight: 900, fontSize: '14px' }}>✓</span>
+                        <td style={{ fontSize: '10.5px', fontWeight: 900, padding: '2px 0', whiteSpace: 'nowrap' }}>
+                          Iron <span style={{ display: 'inline-block', border: '1.5px solid #000000', width: '13px', height: '13px', textAlign: 'center', lineHeight: '11px', fontWeight: 900, fontSize: '10px' }}>✓</span>
                         </td>
-                        <td style={{ textAlign: 'right', padding: '3px 0' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 900, marginRight: '3px' }}>Rs.</span>
-                          <span style={{ display: 'inline-block', border: '2px solid #000000', minWidth: '78px', padding: '3px 5px', textAlign: 'right', fontWeight: 900, fontSize: '15px', backgroundColor: '#f9fafb' }}>
+                        <td style={{ textAlign: 'right', padding: '2px 0', whiteSpace: 'nowrap' }}>
+                          <span style={{ fontSize: '9.5px', fontWeight: 900, marginRight: '2px' }}>Rs.</span>
+                          <span style={{ display: 'inline-block', border: '1.5px solid #000000', minWidth: '52px', padding: '2px 3px', textAlign: 'right', fontWeight: 900, fontSize: '11px', backgroundColor: '#f9fafb' }}>
                             {orderDetails.billing?.iron_amount > 0 ? orderDetails.billing.iron_amount.toFixed(2) : '-'}
                           </span>
                         </td>
                       </tr>
                     )}
 
-                    {/* D/C Row */}
                     {hasDC && (
                       <tr>
-                        <td style={{ fontSize: '14px', fontWeight: 900, padding: '3px 0' }}>
-                          D/C <span style={{ display: 'inline-block', border: '2px solid #000000', width: '18px', height: '18px', textAlign: 'center', lineHeight: '15px', fontWeight: 900, fontSize: '14px' }}>✓</span>
+                        <td style={{ fontSize: '10.5px', fontWeight: 900, padding: '2px 0', whiteSpace: 'nowrap' }}>
+                          D/C <span style={{ display: 'inline-block', border: '1.5px solid #000000', width: '13px', height: '13px', textAlign: 'center', lineHeight: '11px', fontWeight: 900, fontSize: '10px' }}>✓</span>
                         </td>
-                        <td style={{ textAlign: 'right', padding: '3px 0' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 900, marginRight: '3px' }}>Rs.</span>
-                          <span style={{ display: 'inline-block', border: '2px solid #000000', minWidth: '78px', padding: '3px 5px', textAlign: 'right', fontWeight: 900, fontSize: '15px', backgroundColor: '#f9fafb' }}>
+                        <td style={{ textAlign: 'right', padding: '2px 0', whiteSpace: 'nowrap' }}>
+                          <span style={{ fontSize: '9.5px', fontWeight: 900, marginRight: '2px' }}>Rs.</span>
+                          <span style={{ display: 'inline-block', border: '1.5px solid #000000', minWidth: '52px', padding: '2px 3px', textAlign: 'right', fontWeight: 900, fontSize: '11px', backgroundColor: '#f9fafb' }}>
                             {orderDetails.billing?.dc_amount > 0 ? orderDetails.billing.dc_amount.toFixed(2) : '-'}
                           </span>
                         </td>
@@ -429,38 +423,38 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
           </tbody>
         </table>
 
-        {/* Financial Section: Formatted with full-width outline boxes */}
-        <table style={{ width: '100%', borderCollapse: 'collapse', margin: '6px 0' }}>
+        {/* Financial Section */}
+        <table style={{ width: '100%', borderCollapse: 'collapse', margin: '4px 0' }}>
           <tbody>
             <tr>
-              <td style={{ fontSize: '16px', fontWeight: 900, textTransform: 'uppercase', padding: '4px 0' }}>
+              <td style={{ fontSize: '11.5px', fontWeight: 900, textTransform: 'uppercase', padding: '3px 0' }}>
                 TOTAL AMOUNT
               </td>
-              <td style={{ textAlign: 'right', padding: '4px 0' }}>
-                <span style={{ fontSize: '14px', fontWeight: 900, marginRight: '4px' }}>Rs.</span>
-                <span style={{ display: 'inline-block', border: '2.5px solid #000000', minWidth: '110px', padding: '4px 8px', textAlign: 'right', fontWeight: 900, fontSize: '20px', backgroundColor: '#f9fafb' }}>
+              <td style={{ textAlign: 'right', padding: '3px 0', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: '11px', fontWeight: 900, marginRight: '3px' }}>Rs.</span>
+                <span style={{ display: 'inline-block', border: '2px solid #000000', minWidth: '76px', padding: '2px 5px', textAlign: 'right', fontWeight: 900, fontSize: '14px', backgroundColor: '#f9fafb' }}>
                   {totalDisplay}
                 </span>
               </td>
             </tr>
             <tr>
-              <td style={{ fontSize: '14px', fontWeight: 900, textTransform: 'uppercase', color: '#1f2937', padding: '3px 0' }}>
+              <td style={{ fontSize: '10.5px', fontWeight: 900, textTransform: 'uppercase', color: '#1f2937', padding: '2px 0' }}>
                 ADVANCE PAID
               </td>
-              <td style={{ textAlign: 'right', padding: '3px 0' }}>
-                <span style={{ fontSize: '13px', fontWeight: 'bold', marginRight: '4px' }}>Rs.</span>
-                <span style={{ display: 'inline-block', border: '2px solid #000000', minWidth: '110px', padding: '3px 8px', textAlign: 'right', fontWeight: 'bold', fontSize: '16px', backgroundColor: '#f9fafb' }}>
+              <td style={{ textAlign: 'right', padding: '2px 0', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: '10px', fontWeight: 'bold', marginRight: '3px' }}>Rs.</span>
+                <span style={{ display: 'inline-block', border: '1.5px solid #000000', minWidth: '76px', padding: '2px 5px', textAlign: 'right', fontWeight: 'bold', fontSize: '12px', backgroundColor: '#f9fafb' }}>
                   {advanceDisplay}
                 </span>
               </td>
             </tr>
             <tr>
-              <td style={{ fontSize: '16px', fontWeight: 900, textTransform: 'uppercase', padding: '4px 0' }}>
+              <td style={{ fontSize: '11.5px', fontWeight: 900, textTransform: 'uppercase', padding: '3px 0' }}>
                 BALANCE TO BE PAID
               </td>
-              <td style={{ textAlign: 'right', padding: '4px 0' }}>
-                <span style={{ fontSize: '14px', fontWeight: 900, marginRight: '4px' }}>Rs.</span>
-                <span style={{ display: 'inline-block', border: '3px solid #000000', minWidth: '110px', padding: '4px 8px', textAlign: 'right', fontWeight: 900, fontSize: '20px', backgroundColor: '#f3f4f6' }}>
+              <td style={{ textAlign: 'right', padding: '3px 0', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: '11px', fontWeight: 900, marginRight: '3px' }}>Rs.</span>
+                <span style={{ display: 'inline-block', border: '2.5px solid #000000', minWidth: '76px', padding: '2px 5px', textAlign: 'right', fontWeight: 900, fontSize: '14px', backgroundColor: '#f3f4f6' }}>
                   {balanceDisplay}
                 </span>
               </td>
@@ -469,47 +463,47 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
         </table>
 
         {/* Divider Bar */}
-        <div style={{ height: '3px', backgroundColor: '#000000', width: '100%', margin: '5px 0' }}></div>
+        <div style={{ height: '2px', backgroundColor: '#000000', width: '100%', margin: '4px 0' }}></div>
 
         {/* Hours Bar */}
-        <div style={{ textAlign: 'center', fontWeight: 900, fontSize: '14px', textTransform: 'uppercase', letterSpacing: '0.5px', margin: '4px 0' }}>
+        <div style={{ textAlign: 'center', fontWeight: 900, fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.3px', margin: '3px 0' }}>
           Open 7.30 am. to 7.30 pm. 365 Days
         </div>
 
-        {/* Footer Terms with Square Bullets (■) */}
-        <div style={{ fontSize: '12px', lineHeight: 1.35, borderTop: '2px solid #000000', paddingTop: '5px', color: '#000000', fontWeight: 'bold' }}>
-          <p style={{ margin: '3px 0', display: 'flex', alignItems: 'flex-start', gap: '5px' }}>
+        {/* Footer Terms */}
+        <div style={{ fontSize: '9.5px', lineHeight: 1.3, borderTop: '1.5px solid #000000', paddingTop: '4px', color: '#000000', fontWeight: 'bold' }}>
+          <p style={{ margin: '2px 0', display: 'flex', alignItems: 'flex-start', gap: '4px' }}>
             <span style={{ fontWeight: 900 }}>■</span>
             <span>Please provide your bill at collection</span>
           </p>
-          <p style={{ margin: '3px 0', display: 'flex', alignItems: 'flex-start', gap: '5px' }}>
+          <p style={{ margin: '2px 0', display: 'flex', alignItems: 'flex-start', gap: '4px' }}>
             <span style={{ fontWeight: 900 }}>■</span>
             <span>Collect all items before 30 days from billing date</span>
           </p>
-          <p style={{ margin: '3px 0', display: 'flex', alignItems: 'flex-start', gap: '5px' }}>
+          <p style={{ margin: '2px 0', display: 'flex', alignItems: 'flex-start', gap: '4px' }}>
             <span style={{ fontWeight: 900 }}>■</span>
             <span>We are not responsible for colorfastness in clothes. Check care labels before wash/dry.</span>
           </p>
         </div>
 
         {/* End of slip boundary marker */}
-        <div style={{ textAlign: 'center', fontFamily: 'monospace', fontSize: '11px', fontWeight: 900, color: '#000000', padding: '4px 0', borderTop: '1.5px dotted #000000', marginTop: '4px' }}>
-          - - - - - END OF CUSTOMER BILL - - - - -
+        <div style={{ textAlign: 'center', fontFamily: 'monospace', fontSize: '9px', fontWeight: 900, color: '#000000', padding: '3px 0', borderTop: '1px dotted #000000', marginTop: '4px' }}>
+          - - - END OF CUSTOMER BILL - - -
         </div>
 
-        {/* Physical blank feed buffer: 48mm past cutter knife */}
-        <div className="receipt-cutter-spacer" style={{ minHeight: '48mm', height: '48mm', display: 'block', clear: 'both', width: '100%', paddingTop: '4px' }} aria-hidden="true">
-          <div style={{ textAlign: 'center', fontWeight: 900, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1px', color: '#000000' }}>
+        {/* Physical blank feed buffer past cutter knife */}
+        <div className="receipt-cutter-spacer" style={{ minHeight: '36mm', height: '36mm', display: 'block', clear: 'both', width: '100%', paddingTop: '3px' }} aria-hidden="true">
+          <div style={{ textAlign: 'center', fontWeight: 900, fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.5px', color: '#000000' }}>
             *** THANK YOU · COME AGAIN ***
           </div>
-          <div style={{ height: '32mm' }}>&nbsp;</div>
-          <div style={{ textAlign: 'center', fontSize: '9px', color: '#000000', fontFamily: 'monospace' }}>. &nbsp; . &nbsp; .</div>
+          <div style={{ height: '22mm' }}>&nbsp;</div>
+          <div style={{ textAlign: 'center', fontSize: '8px', color: '#000000', fontFamily: 'monospace' }}>. &nbsp; . &nbsp; .</div>
         </div>
       </div>
     );
   };
 
-  // 2. VENDOR WORKSHOP TAG (Full 100% Width 80mm Spread with Centered QR Code)
+  // 2. VENDOR WORKSHOP TAG (True 80mm / 72mm Printable Width with Centered QR Code)
   const renderVendorReceipt = () => (
     <div
       className="receipt-content-wrapper thermal-full-width"
@@ -520,37 +514,38 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
         backgroundColor: '#ffffff',
         color: '#000000',
         fontFamily: 'Arial, Helvetica, sans-serif',
-        padding: '2px 4px',
+        padding: '4px 6px',
         margin: '0 auto'
       }}
     >
-      {/* Outer Card replicating physical tag card across full width */}
-      <div style={{ border: '3.5px solid #000000', padding: '8px', backgroundColor: '#ffffff', width: '100%', boxSizing: 'border-box' }}>
+      {/* Outer Card */}
+      <div style={{ border: '2.5px solid #000000', padding: '6px', backgroundColor: '#ffffff', width: '100%', boxSizing: 'border-box' }}>
         {/* Brand Block */}
-        <table style={{ width: '100%', borderCollapse: 'collapse', borderBottom: '3px solid #000000', paddingBottom: '5px', marginBottom: '6px' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', borderBottom: '2px solid #000000', marginBottom: '5px' }}>
           <tbody>
             <tr>
-              <td style={{ textAlign: 'left', verticalAlign: 'middle' }}>
-                <h2 style={{ margin: 0, fontSize: '30px', fontWeight: 900, textTransform: 'uppercase', lineHeight: 1 }}>{payload.shopName || 'WashHub'}</h2>
+              <td style={{ textAlign: 'left', verticalAlign: 'middle', paddingBottom: '4px' }}>
+                <h2 style={{ margin: 0, fontSize: '19px', fontWeight: 900, textTransform: 'uppercase', lineHeight: 1 }}>
+                  {(payload.shopName || 'WashHub').replace(/wash\s*bay/gi, 'WashHub')}
+                </h2>
               </td>
-              <td style={{ textAlign: 'right', verticalAlign: 'middle' }}>
-                <span style={{ fontSize: '15px', fontWeight: 900, textTransform: 'uppercase', backgroundColor: '#000000', color: '#ffffff', padding: '5px 10px', display: 'inline-block' }}>
-                  {[hasWash && 'WASH', hasDry && 'DRY', hasIron && 'IRON', hasDC && 'D/C'].filter(Boolean).join(' · ') || 'WASH · DRY'}
+              <td style={{ textAlign: 'right', verticalAlign: 'middle', paddingBottom: '4px' }}>
+                <span style={{ fontSize: '10px', fontWeight: 900, textTransform: 'uppercase', backgroundColor: '#000000', color: '#ffffff', padding: '3px 6px', display: 'inline-block', whiteSpace: 'nowrap' }}>
+                  {[hasWashDry && 'WASH · DRY', hasWash && 'WASH', hasDry && 'DRY', hasIron && 'IRON', hasDC && 'D/C'].filter(Boolean).join(' · ') || 'WASH · DRY'}
                 </span>
               </td>
             </tr>
           </tbody>
         </table>
 
-        {/* Form Fields Table with clear rectangular outline boxes spreading 100% */}
-        <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: '0 4px', fontSize: '15px' }}>
+        {/* Form Fields Table */}
+        <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: '0 3px', fontSize: '11.5px' }}>
           <tbody>
-            {/* Wash & Dry Row */}
             {hasWashDry && (
               <tr>
-                <td style={{ width: '26%', fontWeight: 900, fontSize: '16px' }}>Wash &amp; Dry :</td>
-                <td style={{ width: '74%' }}>
-                  <div style={{ border: '2px solid #000000', padding: '4px 8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '16px' }}>
+                <td style={{ width: '32%', fontWeight: 900, fontSize: '11px', whiteSpace: 'nowrap' }}>Wash &amp; Dry :</td>
+                <td style={{ width: '68%' }}>
+                  <div style={{ border: '1.5px solid #000000', padding: '3px 6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '11.5px' }}>
                     <span>✓ Included</span>
                     <span>{orderDetails.billing?.wash_dry_amount > 0 ? `Rs. ${orderDetails.billing.wash_dry_amount.toFixed(0)}` : ''}</span>
                   </div>
@@ -558,12 +553,11 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
               </tr>
             )}
 
-            {/* Wash Row */}
             {hasWash && (
               <tr>
-                <td style={{ width: '26%', fontWeight: 900, fontSize: '16px' }}>Wash :</td>
-                <td style={{ width: '74%' }}>
-                  <div style={{ border: '2px solid #000000', padding: '4px 8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '16px' }}>
+                <td style={{ width: '32%', fontWeight: 900, fontSize: '11px', whiteSpace: 'nowrap' }}>Wash :</td>
+                <td style={{ width: '68%' }}>
+                  <div style={{ border: '1.5px solid #000000', padding: '3px 6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '11.5px' }}>
                     <span>✓ Included</span>
                     <span>{orderDetails.billing?.wash_amount > 0 ? `Rs. ${orderDetails.billing.wash_amount.toFixed(0)}` : ''}</span>
                   </div>
@@ -571,23 +565,21 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
               </tr>
             )}
 
-            {/* Dry Row */}
             <tr>
-              <td style={{ width: '26%', fontWeight: 900, fontSize: '16px' }}>Dry :</td>
-              <td style={{ width: '74%' }}>
-                <div style={{ border: '2px solid #000000', padding: '4px 8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '16px' }}>
+              <td style={{ width: '32%', fontWeight: 900, fontSize: '11px', whiteSpace: 'nowrap' }}>Dry :</td>
+              <td style={{ width: '68%' }}>
+                <div style={{ border: '1.5px solid #000000', padding: '3px 6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '11.5px' }}>
                   <span>{hasDry ? '✓ Included' : '[  ]'}</span>
                   <span>{orderDetails.billing?.dry_amount > 0 ? `Rs. ${orderDetails.billing.dry_amount.toFixed(0)}` : ''}</span>
                 </div>
               </td>
             </tr>
 
-            {/* Iron Row */}
             {hasIron && (
               <tr>
-                <td style={{ width: '26%', fontWeight: 900, fontSize: '16px' }}>Iron :</td>
-                <td style={{ width: '74%' }}>
-                  <div style={{ border: '2px solid #000000', padding: '4px 8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '16px' }}>
+                <td style={{ width: '32%', fontWeight: 900, fontSize: '11px', whiteSpace: 'nowrap' }}>Iron :</td>
+                <td style={{ width: '68%' }}>
+                  <div style={{ border: '1.5px solid #000000', padding: '3px 6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '11.5px' }}>
                     <span>✓ Included</span>
                     <span>{orderDetails.billing?.iron_amount > 0 ? `Rs. ${orderDetails.billing.iron_amount.toFixed(0)}` : ''}</span>
                   </div>
@@ -595,12 +587,11 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
               </tr>
             )}
 
-            {/* D/C Row */}
             {hasDC && (
               <tr>
-                <td style={{ width: '26%', fontWeight: 900, fontSize: '16px' }}>D/C :</td>
-                <td style={{ width: '74%' }}>
-                  <div style={{ border: '2px solid #000000', padding: '4px 8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '16px' }}>
+                <td style={{ width: '32%', fontWeight: 900, fontSize: '11px', whiteSpace: 'nowrap' }}>D/C :</td>
+                <td style={{ width: '68%' }}>
+                  <div style={{ border: '1.5px solid #000000', padding: '3px 6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '11.5px' }}>
                     <span>✓ Included</span>
                     <span>{orderDetails.billing?.dc_amount > 0 ? `Rs. ${orderDetails.billing.dc_amount.toFixed(0)}` : ''}</span>
                   </div>
@@ -608,53 +599,48 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
               </tr>
             )}
 
-            {/* Amount Row */}
             <tr>
-              <td style={{ width: '26%', fontWeight: 900, fontSize: '16px' }}>Amount :</td>
-              <td style={{ width: '74%' }}>
-                <div style={{ border: '2.5px solid #000000', padding: '4px 8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '18px' }}>
+              <td style={{ width: '32%', fontWeight: 900, fontSize: '11px', whiteSpace: 'nowrap' }}>Amount :</td>
+              <td style={{ width: '68%' }}>
+                <div style={{ border: '2px solid #000000', padding: '3px 6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '12.5px' }}>
                   <span>Rs. {totalDisplay}</span>
-                  {advanceDisplay !== '0.00' && <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#111827' }}>(Bal: Rs. {balanceDisplay})</span>}
+                  {advanceDisplay !== '0.00' && <span style={{ fontSize: '10px', fontWeight: 'bold', color: '#111827' }}>(Bal: {balanceDisplay})</span>}
                 </div>
               </td>
             </tr>
 
-            {/* In Date Row */}
             <tr>
-              <td style={{ width: '26%', fontWeight: 900, fontSize: '16px' }}>In date :</td>
-              <td style={{ width: '74%' }}>
-                <div style={{ border: '2px solid #000000', padding: '4px 8px', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '15px' }}>
+              <td style={{ width: '32%', fontWeight: 900, fontSize: '11px', whiteSpace: 'nowrap' }}>In date :</td>
+              <td style={{ width: '68%' }}>
+                <div style={{ border: '1.5px solid #000000', padding: '3px 6px', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '11px' }}>
                   {inDate} {inTime}
                 </div>
               </td>
             </tr>
 
-            {/* Name Row */}
             <tr>
-              <td style={{ width: '26%', fontWeight: 900, fontSize: '16px' }}>Name :</td>
-              <td style={{ width: '74%' }}>
-                <div style={{ border: '2px solid #000000', padding: '4px 8px', fontWeight: 900, textTransform: 'uppercase', backgroundColor: '#f9fafb', fontSize: '18px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <td style={{ width: '32%', fontWeight: 900, fontSize: '11px', whiteSpace: 'nowrap' }}>Name :</td>
+              <td style={{ width: '68%' }}>
+                <div style={{ border: '1.5px solid #000000', padding: '3px 6px', fontWeight: 900, textTransform: 'uppercase', backgroundColor: '#f9fafb', fontSize: '12.5px', wordBreak: 'break-word' }}>
                   {customerName}
                 </div>
               </td>
             </tr>
 
-            {/* Weight Row */}
             <tr>
-              <td style={{ width: '26%', fontWeight: 900, fontSize: '16px' }}>Weight :</td>
-              <td style={{ width: '74%' }}>
-                <div style={{ border: '2px solid #000000', padding: '4px 8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '17px' }}>
+              <td style={{ width: '32%', fontWeight: 900, fontSize: '11px', whiteSpace: 'nowrap' }}>Weight :</td>
+              <td style={{ width: '68%' }}>
+                <div style={{ border: '1.5px solid #000000', padding: '3px 6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 900, backgroundColor: '#f9fafb', fontSize: '12px' }}>
                   <span>{weightDisplay}</span>
-                  <span style={{ fontSize: '13px', color: '#111827' }}>({qtyDisplay} pcs)</span>
+                  <span style={{ fontSize: '10px', color: '#111827' }}>({qtyDisplay} pcs)</span>
                 </div>
               </td>
             </tr>
 
-            {/* Bill # Row - Extra Prominent */}
             <tr>
-              <td style={{ width: '26%', fontWeight: 900, fontSize: '17px', paddingTop: '6px' }}>Bill # :</td>
-              <td style={{ width: '74%', paddingTop: '6px' }}>
-                <div style={{ border: '3px solid #000000', padding: '6px 8px', textAlign: 'center', fontWeight: 900, fontSize: '36px', letterSpacing: '4px', backgroundColor: '#f3f4f6' }}>
+              <td style={{ width: '32%', fontWeight: 900, fontSize: '12px', paddingTop: '4px', whiteSpace: 'nowrap' }}>Bill # :</td>
+              <td style={{ width: '68%', paddingTop: '4px' }}>
+                <div style={{ border: '2.5px solid #000000', padding: '4px 6px', textAlign: 'center', fontWeight: 900, fontSize: '22px', letterSpacing: '2px', backgroundColor: '#f3f4f6' }}>
                   {billNumber}
                 </div>
               </td>
@@ -663,34 +649,33 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
         </table>
       </div>
 
-      {/* QR Code Section (Always printed with Vendor slip - Centered and Large) */}
-      <div style={{ textAlign: 'center', paddingTop: '8px', paddingBottom: '8px', borderTop: '2px dashed #000000', marginTop: '6px' }}>
-        <div style={{ fontSize: '15px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '5px' }}>
+      {/* QR Code Section */}
+      <div style={{ textAlign: 'center', paddingTop: '6px', paddingBottom: '6px', borderTop: '1.5px dashed #000000', marginTop: '5px' }}>
+        <div style={{ fontSize: '11.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '4px' }}>
           SCAN WHEN READY
         </div>
-        <div style={{ display: 'inline-block', padding: '5px', backgroundColor: '#ffffff', border: '3px solid #000000' }}>
-          <QRCodeSVG value={typeof window !== 'undefined' ? `${window.location.origin}/scan/${encodeURIComponent(billNumber)}` : billNumber} size={180} level="M" />
+        <div style={{ display: 'inline-block', padding: '4px', backgroundColor: '#ffffff', border: '2px solid #000000' }}>
+          <QRCodeSVG value={typeof window !== 'undefined' ? `${window.location.origin}/scan/${encodeURIComponent(billNumber)}` : billNumber} size={136} level="M" />
         </div>
-        <div style={{ fontFamily: 'monospace', fontWeight: 900, fontSize: '20px', marginTop: '5px', letterSpacing: '1.5px' }}>
+        <div style={{ fontFamily: 'monospace', fontWeight: 900, fontSize: '15px', marginTop: '4px', letterSpacing: '1px' }}>
           {billNumber}
         </div>
-        <div style={{ fontSize: '12px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1px', color: '#000000', marginTop: '3px' }}>
+        <div style={{ fontSize: '9.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.5px', color: '#000000', marginTop: '2px' }}>
           VENDOR COPY · ATTACH TO LAUNDRY SACK
         </div>
       </div>
 
-
       {/* End of slip boundary marker */}
-      <div style={{ textAlign: 'center', fontFamily: 'monospace', fontSize: '10px', color: '#1f2937', padding: '3px 0', borderTop: '1px dotted #000000', marginTop: '3px' }}>
-        - - - - - END OF VENDOR TAG - - - - -
+      <div style={{ textAlign: 'center', fontFamily: 'monospace', fontSize: '9px', color: '#1f2937', padding: '3px 0', borderTop: '1px dotted #000000', marginTop: '3px' }}>
+        - - - END OF VENDOR TAG - - -
       </div>
 
-      {/* Physical blank feed buffer: 48mm past cutter knife */}
-      <div className="receipt-cutter-spacer" style={{ minHeight: '48mm', height: '48mm', display: 'block', clear: 'both', width: '100%', paddingTop: '4px' }} aria-hidden="true">
-        <div style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#000000' }}>
+      {/* Physical blank feed buffer past cutter knife */}
+      <div className="receipt-cutter-spacer" style={{ minHeight: '36mm', height: '36mm', display: 'block', clear: 'both', width: '100%', paddingTop: '3px' }} aria-hidden="true">
+        <div style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '9.5px', textTransform: 'uppercase', letterSpacing: '0.5px', color: '#000000' }}>
           *** VENDOR SACK COPY ***
         </div>
-        <div style={{ height: '32mm' }}>&nbsp;</div>
+        <div style={{ height: '22mm' }}>&nbsp;</div>
         <div style={{ textAlign: 'center', fontSize: '8px', color: '#000000', fontFamily: 'monospace' }}>. &nbsp; . &nbsp; .</div>
       </div>
     </div>
@@ -796,14 +781,14 @@ export default function SupervisorReceipt({ payload, onClose, inline }: Supervis
       
       {/* Footer Controls - Compact, Pinned, Never Cut Off */}
       <div className="p-2 sm:p-2.5 bg-white border-t border-slate-200 flex flex-col gap-1.5 shrink-0 z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
-        {/* Paper Spread Selector (Ensures 100% full paper roll coverage) */}
+        {/* Paper Width Selector (Safe thermal scaling — never clips right edge) */}
         <div className="flex items-center justify-between text-[11px] px-1 py-0.5 text-slate-700 font-bold bg-slate-50 border border-slate-200 rounded-lg">
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-800">80mm Paper Width:</span>
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-800">Paper Roll Width:</span>
           <div className="flex items-center gap-1">
             {[
-              { label: 'Normal', val: 1.0 },
-              { label: 'Wide (Spread)', val: 1.15 },
-              { label: 'Max Width', val: 1.30 }
+              { label: '80mm (100%)', val: 1.0 },
+              { label: 'Compact (90%)', val: 0.9 },
+              { label: '58mm (75%)', val: 0.75 }
             ].map((opt) => (
               <button
                 key={opt.val}

@@ -1,11 +1,26 @@
 // SMS Go Gateway Integration Service for Sri Lanka (smsgo.lk)
 
 const SMSGO_BASE_URL = 'https://api.smsgo.lk';
-const FALLBACK_API_KEY = 'sg_live_4d7529fbbcd1cef109cf20aacadec5c3';
+const FALLBACK_LIVE_API_KEY = 'sg_live_4d7529fbbcd1cef109cf20aacadec5c3';
+const KNOWN_SANDBOX_PLACEHOLDER = 'sg_test_fe28512bacb07b152babeaf139659d7d';
 
 function getApiKey(override?: string): string {
-  const key = (override || process.env.SMSGO_API_KEY || FALLBACK_API_KEY).trim();
-  return key;
+  if (override && override.trim()) {
+    return override.trim();
+  }
+  const envKey = (process.env.SMSGO_API_KEY || '').trim();
+  const forceSandbox = process.env.SMSGO_FORCE_SANDBOX === 'true';
+
+  if (envKey) {
+    // Prevent leftover .env.example sandbox key from silently disabling real SMS delivery
+    if (!forceSandbox && (envKey === KNOWN_SANDBOX_PLACEHOLDER || envKey.startsWith('sg_test_'))) {
+      console.warn('[SMSGo] Ignoring sandbox SMSGO_API_KEY in environment so live SMS delivery works. Set SMSGO_FORCE_SANDBOX=true to test in sandbox.');
+      return FALLBACK_LIVE_API_KEY;
+    }
+    return envKey;
+  }
+
+  return FALLBACK_LIVE_API_KEY;
 }
 
 function getConfiguredMask(): string {
@@ -35,6 +50,7 @@ export interface SMSGatewayStatus {
 export interface SendSMSResult {
   success: boolean;
   provider: string;
+  environment?: 'live' | 'sandbox';
   phone: string;
   message: string;
   mask?: string;
@@ -362,13 +378,17 @@ export async function sendSMSGoMessage(params: {
       gatewayStatus === 'undelivered' ||
       Boolean(data?.data?.error);
 
+    const envMode: 'live' | 'sandbox' =
+      data?.environment === 'sandbox' || apiKey.startsWith('sg_test_') ? 'sandbox' : 'live';
+
     if (response.ok && !isExplicitFailure) {
       console.log(
-        `[SMSGo] Sent OK to ${normalizedPhone} | mask=${data?.data?.mask || maskToUse} | id=${data?.data?.id || 'n/a'} | ref=${data?.data?.serverRef || 'n/a'} | cost=${data?.data?.cost ?? 'n/a'}`
+        `[SMSGo] Sent OK (${envMode.toUpperCase()}) to ${normalizedPhone} | mask=${data?.data?.mask || maskToUse} | id=${data?.data?.id || 'n/a'} | ref=${data?.data?.serverRef || 'n/a'} | cost=${data?.data?.cost ?? 'n/a'}`
       );
       return {
         success: true,
         provider: 'SMSGo.lk',
+        environment: envMode,
         phone: normalizedPhone,
         message: cleanMessage,
         mask: data?.data?.mask || maskToUse,

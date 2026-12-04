@@ -485,10 +485,11 @@ app.post('/api/orders', async (req: Request, res: Response) => {
 
     // Update Firestore database notifications and order SMS record
     if (smsResult.success) {
+      const envTag = smsResult.environment === 'sandbox' ? 'SMS SANDBOX - NOT SENT TO PHONE' : 'SMS DISPATCHED via SMSGo';
       await db.createNotification(
         targetTenantId,
-        `[SMS DISPATCHED via SMSGo] to ${smsResult.phone} (Mask: ${smsResult.mask || 'Approved'}, Ref: ${smsResult.serverRef || smsResult.messageId || 'OK'}): "${smsMessage}"`,
-        'info',
+        `[${envTag}] to ${smsResult.phone} (Mask: ${smsResult.mask || 'Approved'}, Ref: ${smsResult.serverRef || smsResult.messageId || 'OK'}): "${smsMessage}"`,
+        smsResult.environment === 'sandbox' ? 'warning' : 'info',
         notifMeta
       );
       await db.updateOrderSmsStatus(order.id, {
@@ -574,6 +575,7 @@ app.post('/api/orders', async (req: Request, res: Response) => {
         sms_sent: data.smsResult.success,
         sms_dispatched: data.smsResult.success,
         sms_provider: 'SMSGo.lk Gateway',
+        sms_environment: data.smsResult.environment,
         sms_mask: data.smsResult.mask,
         sms_server_ref: data.smsResult.serverRef || data.smsResult.messageId,
         sms_reason: data.smsResult.reason,
@@ -603,6 +605,7 @@ app.post('/api/orders', async (req: Request, res: Response) => {
           sms_sent: data.smsResult.success,
           sms_dispatched: data.smsResult.success,
           sms_provider: 'SMSGo.lk Gateway',
+          sms_environment: data.smsResult.environment,
           sms_mask: data.smsResult.mask,
           sms_server_ref: data.smsResult.serverRef || data.smsResult.messageId,
           sms_reason: data.smsResult.reason,

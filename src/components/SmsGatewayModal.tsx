@@ -230,37 +230,48 @@ export default function SmsGatewayModal({ isOpen, onClose }: SmsGatewayModalProp
             </button>
 
             {/* Test Result Display */}
-            {testResult && (
-              <div className={`p-3 rounded-lg border text-xs animate-fade-in ${
-                testResult.success 
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800' 
-                  : 'bg-amber-50 border-amber-200 text-amber-800'
-              }`}>
-                <div className="flex items-center gap-1.5 font-bold mb-1">
-                  {testResult.success ? (
-                    <>
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                      <span>SMS Successfully Sent via SMSGo!</span>
-                    </>
-                  ) : (
-                    <>
-                      <AlertTriangle className="h-4 w-4 text-amber-600" />
-                      <span>SMSGo Gateway Response</span>
-                    </>
+            {testResult && (() => {
+              const isSandboxSim = testResult.environment === 'sandbox' || testResult.response?.environment === 'sandbox';
+              const isLiveOk = testResult.success && !isSandboxSim;
+              return (
+                <div className={`p-3 rounded-lg border text-xs animate-fade-in ${
+                  isLiveOk
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    : 'bg-amber-50 border-amber-200 text-amber-800'
+                }`}>
+                  <div className="flex items-center gap-1.5 font-bold mb-1">
+                    {isLiveOk ? (
+                      <>
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                        <span>Live SMS Dispatched via SMSGo!</span>
+                      </>
+                    ) : isSandboxSim ? (
+                      <>
+                        <AlertTriangle className="h-4 w-4 text-amber-600" />
+                        <span>Sandbox Simulation Only (Not Sent to Phone)</span>
+                      </>
+                    ) : (
+                      <>
+                        <AlertTriangle className="h-4 w-4 text-amber-600" />
+                        <span>SMSGo Gateway Response</span>
+                      </>
+                    )}
+                  </div>
+                  <p className="text-[11px] leading-relaxed">
+                    {isLiveOk
+                      ? `Live message dispatched to ${testResult.phone}${testResult.mask ? ` via mask "${testResult.mask}"` : ''}${testResult.serverRef ? ` (Carrier Ref: ${testResult.serverRef})` : ''}.`
+                      : isSandboxSim
+                        ? `Simulated in SMSGo Sandbox for ${testResult.phone} (Ref: ${testResult.serverRef || 'n/a'}). No real SMS was sent.`
+                        : (testResult.error || 'Failed to dispatch test message')}
+                  </p>
+                  {testResult.response && (
+                    <pre className="mt-2 p-2 bg-black/5 rounded text-[10px] font-mono overflow-x-auto">
+                      {JSON.stringify(testResult.response, null, 2)}
+                    </pre>
                   )}
                 </div>
-                <p className="text-[11px] leading-relaxed">
-                  {testResult.success 
-                    ? `Message dispatched to ${testResult.phone}${testResult.mask ? ` via mask "${testResult.mask}"` : ''}${testResult.serverRef ? ` (Carrier Ref: ${testResult.serverRef})` : ''}.`
-                    : (testResult.error || 'Failed to dispatch test message')}
-                </p>
-                {testResult.response && (
-                  <pre className="mt-2 p-2 bg-black/5 rounded text-[10px] font-mono overflow-x-auto">
-                    {JSON.stringify(testResult.response, null, 2)}
-                  </pre>
-                )}
-              </div>
-            )}
+              );
+            })()}
           </form>
 
         </div>
