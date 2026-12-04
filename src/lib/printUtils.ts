@@ -1,7 +1,7 @@
-// Thermal Receipt 80mm Full-Width Print Utility
-// Uses true 80mm CSS layout (302px @ 96 DPI / ~72mm printable width) without double zoom/transform clipping
+// Thermal Receipt Full-Sheet Edge-to-Edge Print Utility
+// Uses native 100% printer paper width (no hardcoded 72mm cap, no double zoom/transform clipping)
 
-export function printHtml(htmlContent: string, title: string, zoomScale: number = 1.0) {
+export function printHtml(htmlContent: string, title: string, widthScale: number = 1.0) {
   let bodyContent = htmlContent;
   let styleContent = '';
 
@@ -15,13 +15,9 @@ export function printHtml(htmlContent: string, title: string, zoomScale: number 
     bodyContent = bodyMatch[1];
   }
 
-  const styles = Array.from(document.querySelectorAll('style, link[rel="stylesheet"]'))
-    .map((el) => el.outerHTML)
-    .join('\n');
-
-  // Clamp zoomScale safely so content never expands past the 72mm printable width of an 80mm roll
-  const safeScale = Math.min(Math.max(zoomScale || 1.0, 0.65), 1.0);
-  const printableWidthMm = 72; // Standard 72mm printhead width on 80mm thermal paper
+  // Clamp widthScale safely between 65% and 100% of the printable sheet width
+  const safeScale = Math.min(Math.max(widthScale || 1.0, 0.65), 1.0);
+  const widthPercent = Math.round(safeScale * 100);
 
   const fullHtml = `<!DOCTYPE html>
 <html>
@@ -30,9 +26,8 @@ export function printHtml(htmlContent: string, title: string, zoomScale: number 
     <base href="${window.location.origin}/">
     <title>${title}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    ${styles}
     <style>
-      /* Universal Reset & 80mm Thermal Print Constraints */
+      /* Universal Reset & Full-Sheet Thermal Print Constraints */
       *, *:before, *:after {
         box-sizing: border-box !important;
         -webkit-print-color-adjust: exact !important;
@@ -40,31 +35,33 @@ export function printHtml(htmlContent: string, title: string, zoomScale: number 
       }
 
       @page {
-        size: 80mm auto;
         margin: 0mm !important;
       }
 
       html, body {
-        width: ${printableWidthMm}mm !important;
+        width: 100% !important;
         max-width: 100% !important;
+        min-width: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
         color: #000000 !important;
         font-family: Arial, Helvetica, sans-serif !important;
         line-height: 1.25 !important;
-        overflow-x: hidden !important;
+        zoom: 1 !important;
+        transform: none !important;
+        -webkit-transform: none !important;
       }
 
       @media print {
         @page {
-          size: 80mm auto;
           margin: 0mm !important;
         }
 
         html, body {
           width: 100% !important;
-          max-width: ${printableWidthMm}mm !important;
+          max-width: 100% !important;
+          min-width: 0 !important;
           margin: 0 !important;
           padding: 0 !important;
           background: #ffffff !important;
@@ -79,7 +76,7 @@ export function printHtml(htmlContent: string, title: string, zoomScale: number 
 
         .receipt-page {
           width: 100% !important;
-          max-width: ${printableWidthMm}mm !important;
+          max-width: 100% !important;
           margin: 0 !important;
           padding: 0 !important;
           page-break-inside: avoid !important;
@@ -97,15 +94,17 @@ export function printHtml(htmlContent: string, title: string, zoomScale: number 
 
         .receipt-content-wrapper,
         .thermal-full-width {
-          width: 100% !important;
-          max-width: ${printableWidthMm}mm !important;
-          margin: 0 !important;
-          padding: 1.5mm 2mm !important;
+          width: ${widthPercent}% !important;
+          max-width: ${widthPercent}% !important;
+          margin: 0 auto !important;
+          padding: 1mm 1.5mm !important;
           box-sizing: border-box !important;
           background-color: #ffffff !important;
           color: #000000 !important;
           overflow: visible !important;
-          ${safeScale < 1.0 ? `transform: scale(${safeScale}) !important; -webkit-transform: scale(${safeScale}) !important; transform-origin: top left !important; -webkit-transform-origin: top left !important;` : ''}
+          zoom: 1 !important;
+          transform: none !important;
+          -webkit-transform: none !important;
         }
 
         .receipt-cutter-spacer {
@@ -132,18 +131,17 @@ export function printHtml(htmlContent: string, title: string, zoomScale: number 
         }
       }
 
-      /* Screen Rendering fallback when previewed */
       @media screen {
         html, body {
-          width: ${printableWidthMm}mm !important;
+          width: 100% !important;
           margin: 0 auto !important;
           background: #ffffff !important;
           color: #000000 !important;
           font-family: Arial, Helvetica, sans-serif !important;
         }
         .receipt-page, .receipt-content-wrapper {
-          width: 100% !important;
-          max-width: 100% !important;
+          width: ${widthPercent}% !important;
+          max-width: ${widthPercent}% !important;
           margin: 0 auto !important;
           box-sizing: border-box !important;
         }
@@ -157,7 +155,7 @@ export function printHtml(htmlContent: string, title: string, zoomScale: number 
   </body>
 </html>`;
 
-  // Hidden In-Page iFrame sized to true 80mm thermal CSS width (~302px @ 96 DPI)
+  // Hidden In-Page iFrame using full available width so print engine maps 100% to thermal roll width
   const iframeId = 'pos-thermal-print-frame';
   const existingIframe = document.getElementById(iframeId);
   if (existingIframe && existingIframe.parentNode) {
@@ -169,7 +167,7 @@ export function printHtml(htmlContent: string, title: string, zoomScale: number 
   iframe.style.position = 'fixed';
   iframe.style.left = '-9999px';
   iframe.style.top = '0';
-  iframe.style.width = '302px';
+  iframe.style.width = '100%';
   iframe.style.height = '1200px';
   iframe.style.border = 'none';
   iframe.style.zIndex = '-9999';

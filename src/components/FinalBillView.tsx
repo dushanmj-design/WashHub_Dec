@@ -260,14 +260,14 @@ export default function FinalBillView({ payload, onClose, inline }: FinalBillVie
         }}
       >
         {/* Brand Header */}
-        <div style={{ textAlign: 'center', paddingBottom: '5px', borderBottom: '2.5px solid #000000' }}>
-          <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.5px', lineHeight: 1.1 }}>
+        <div style={{ textAlign: 'center', paddingBottom: '6px', borderBottom: '2.5px solid #000000' }}>
+          <h1 style={{ margin: 0, fontSize: '25px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.5px', lineHeight: 1.1 }}>
             {(payload.shopName?.replace(/wash\s*bay/gi, 'WashHub') || 'WashHub').toUpperCase()}
           </h1>
-          <div style={{ fontSize: '10.5px', fontWeight: 'bold', fontStyle: 'italic', marginTop: '3px', color: '#111827' }}>
+          <div style={{ fontSize: '11.5px', fontWeight: 'bold', fontStyle: 'italic', marginTop: '3px', color: '#111827' }}>
             We do your laundry right - all day every day
           </div>
-          <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#1f2937', marginTop: '2px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#1f2937', marginTop: '2px' }}>
             101/C, Galle Road, Mount Lavinia
           </div>
         </div>
@@ -276,14 +276,14 @@ export default function FinalBillView({ payload, onClose, inline }: FinalBillVie
         <table style={{ width: '100%', borderCollapse: 'collapse', borderBottom: '2px solid #000000', margin: '4px 0' }}>
           <tbody>
             <tr>
-              <td style={{ textAlign: 'left', verticalAlign: 'middle', padding: '4px 0' }}>
-                <span style={{ backgroundColor: '#000000', color: '#ffffff', padding: '3px 6px', fontSize: '10.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.3px', display: 'inline-block', whiteSpace: 'nowrap' }}>
+              <td style={{ textAlign: 'left', verticalAlign: 'middle', padding: '5px 0' }}>
+                <span style={{ backgroundColor: '#000000', color: '#ffffff', padding: '3px 7px', fontSize: '11.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.3px', display: 'inline-block', whiteSpace: 'nowrap' }}>
                   FINAL CUSTOMER BILL
                 </span>
               </td>
-              <td style={{ textAlign: 'right', verticalAlign: 'middle', padding: '4px 0', whiteSpace: 'nowrap' }}>
-                <span style={{ fontSize: '11px', fontWeight: 900, textTransform: 'uppercase', marginRight: '3px' }}>BILL #</span>
-                <span style={{ fontSize: '20px', fontWeight: 900, letterSpacing: '0.5px' }}>{billNumber}</span>
+              <td style={{ textAlign: 'right', verticalAlign: 'middle', padding: '5px 0', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: '12px', fontWeight: 900, textTransform: 'uppercase', marginRight: '3px' }}>BILL #</span>
+                <span style={{ fontSize: '22px', fontWeight: 900, letterSpacing: '0.5px' }}>{billNumber}</span>
               </td>
             </tr>
           </tbody>
@@ -431,50 +431,50 @@ export default function FinalBillView({ payload, onClose, inline }: FinalBillVie
         </table>
 
         {/* Financial Section */}
-        <table style={{ width: '100%', borderCollapse: 'collapse', margin: '4px 0' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', margin: '5px 0' }}>
           <tbody>
             <tr>
-              <td style={{ fontSize: '11.5px', fontWeight: 900, textTransform: 'uppercase', padding: '3px 0' }}>
+              <td style={{ fontSize: '13px', fontWeight: 900, textTransform: 'uppercase', padding: '3px 0' }}>
                 TOTAL AMOUNT
               </td>
               <td style={{ textAlign: 'right', padding: '3px 0', whiteSpace: 'nowrap' }}>
-                <span style={{ fontSize: '11px', fontWeight: 900, marginRight: '3px' }}>Rs.</span>
-                <span style={{ display: 'inline-block', border: '2px solid #000000', minWidth: '76px', padding: '2px 5px', textAlign: 'right', fontWeight: 900, fontSize: '14px', backgroundColor: '#f9fafb' }}>
+                <span style={{ fontSize: '12px', fontWeight: 900, marginRight: '4px' }}>Rs.</span>
+                <span style={{ display: 'inline-block', border: '2px solid #000000', minWidth: '84px', padding: '3px 6px', textAlign: 'right', fontWeight: 900, fontSize: '15.5px', backgroundColor: '#f9fafb' }}>
                   {payload.final_amount.toFixed(2)}
                 </span>
               </td>
             </tr>
             <tr>
-              <td style={{ fontSize: '10.5px', fontWeight: 900, textTransform: 'uppercase', color: '#1f2937', padding: '2px 0' }}>
+              <td style={{ fontSize: '12px', fontWeight: 900, textTransform: 'uppercase', color: '#1f2937', padding: '3px 0' }}>
                 CASH RECEIVED
               </td>
-              <td style={{ textAlign: 'right', padding: '2px 0', whiteSpace: 'nowrap' }}>
-                <span style={{ fontSize: '10px', fontWeight: 'bold', marginRight: '3px' }}>Rs.</span>
-                <span style={{ display: 'inline-block', border: '1.5px solid #000000', minWidth: '76px', padding: '2px 5px', textAlign: 'right', fontWeight: 'bold', fontSize: '12px', backgroundColor: '#f9fafb' }}>
+              <td style={{ textAlign: 'right', padding: '3px 0', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: '11px', fontWeight: 'bold', marginRight: '4px' }}>Rs.</span>
+                <span style={{ display: 'inline-block', border: '1.5px solid #000000', minWidth: '84px', padding: '3px 6px', textAlign: 'right', fontWeight: 'bold', fontSize: '13.5px', backgroundColor: '#f9fafb' }}>
                   {payload.received_cash.toFixed(2)}
                 </span>
               </td>
             </tr>
             {changeDue > 0 && (
               <tr>
-                <td style={{ fontSize: '10.5px', fontWeight: 900, textTransform: 'uppercase', color: '#065f46', padding: '2px 0' }}>
+                <td style={{ fontSize: '12px', fontWeight: 900, textTransform: 'uppercase', color: '#065f46', padding: '3px 0' }}>
                   CHANGE RETURNED
                 </td>
-                <td style={{ textAlign: 'right', padding: '2px 0', whiteSpace: 'nowrap' }}>
-                  <span style={{ fontSize: '10px', fontWeight: 'bold', marginRight: '3px' }}>Rs.</span>
-                  <span style={{ display: 'inline-block', border: '1.5px solid #000000', minWidth: '76px', padding: '2px 5px', textAlign: 'right', fontWeight: 'bold', fontSize: '12px', backgroundColor: '#ecfdf5' }}>
+                <td style={{ textAlign: 'right', padding: '3px 0', whiteSpace: 'nowrap' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 'bold', marginRight: '4px' }}>Rs.</span>
+                  <span style={{ display: 'inline-block', border: '1.5px solid #000000', minWidth: '84px', padding: '3px 6px', textAlign: 'right', fontWeight: 'bold', fontSize: '13.5px', backgroundColor: '#ecfdf5' }}>
                     {changeDue.toFixed(2)}
                   </span>
                 </td>
               </tr>
             )}
             <tr>
-              <td style={{ fontSize: '11.5px', fontWeight: 900, textTransform: 'uppercase', padding: '3px 0' }}>
+              <td style={{ fontSize: '13px', fontWeight: 900, textTransform: 'uppercase', padding: '3px 0' }}>
                 {balanceDue > 0 ? 'BALANCE DUE' : 'BALANCE TO BE PAID'}
               </td>
               <td style={{ textAlign: 'right', padding: '3px 0', whiteSpace: 'nowrap' }}>
-                <span style={{ fontSize: '11px', fontWeight: 900, marginRight: '3px' }}>Rs.</span>
-                <span style={{ display: 'inline-block', border: '2.5px solid #000000', minWidth: '76px', padding: '2px 5px', textAlign: 'right', fontWeight: 900, fontSize: '14px', backgroundColor: balanceDue > 0 ? '#fef2f2' : '#f3f4f6' }}>
+                <span style={{ fontSize: '12px', fontWeight: 900, marginRight: '4px' }}>Rs.</span>
+                <span style={{ display: 'inline-block', border: '2.5px solid #000000', minWidth: '84px', padding: '3px 6px', textAlign: 'right', fontWeight: 900, fontSize: '15.5px', backgroundColor: balanceDue > 0 ? '#fef2f2' : '#f3f4f6' }}>
                   {balanceDue > 0 ? balanceDue.toFixed(2) : '0.00'}
                 </span>
               </td>
@@ -483,10 +483,10 @@ export default function FinalBillView({ payload, onClose, inline }: FinalBillVie
         </table>
 
         {/* Divider Bar */}
-        <div style={{ height: '2px', backgroundColor: '#000000', width: '100%', margin: '4px 0' }}></div>
+        <div style={{ height: '2px', backgroundColor: '#000000', width: '100%', margin: '5px 0' }}></div>
 
         {/* Hours Bar */}
-        <div style={{ textAlign: 'center', fontWeight: 900, fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.3px', margin: '3px 0' }}>
+        <div style={{ textAlign: 'center', fontWeight: 900, fontSize: '11.5px', textTransform: 'uppercase', letterSpacing: '0.3px', margin: '4px 0' }}>
           Open 7.30 am. to 7.30 pm. 365 Days
         </div>
 
@@ -671,16 +671,16 @@ export default function FinalBillView({ payload, onClose, inline }: FinalBillVie
 
       {/* QR Code Section */}
       <div style={{ textAlign: 'center', paddingTop: '6px', paddingBottom: '6px', borderTop: '1.5px dashed #000000', marginTop: '5px' }}>
-        <div style={{ fontSize: '11.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '4px' }}>
+        <div style={{ fontSize: '12.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '5px' }}>
           SCAN WHEN READY
         </div>
-        <div style={{ display: 'inline-block', padding: '4px', backgroundColor: '#ffffff', border: '2px solid #000000' }}>
-          <QRCodeSVG value={typeof window !== 'undefined' ? `${window.location.origin}/scan/${encodeURIComponent(billNumber)}` : billNumber} size={136} level="M" />
+        <div style={{ display: 'inline-block', padding: '5px', backgroundColor: '#ffffff', border: '2px solid #000000' }}>
+          <QRCodeSVG value={typeof window !== 'undefined' ? `${window.location.origin}/scan/${encodeURIComponent(billNumber)}` : billNumber} size={156} level="M" />
         </div>
-        <div style={{ fontFamily: 'monospace', fontWeight: 900, fontSize: '15px', marginTop: '4px', letterSpacing: '1px' }}>
+        <div style={{ fontFamily: 'monospace', fontWeight: 900, fontSize: '16px', marginTop: '4px', letterSpacing: '1px' }}>
           {billNumber}
         </div>
-        <div style={{ fontSize: '9.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.5px', color: '#000000', marginTop: '2px' }}>
+        <div style={{ fontSize: '10px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.5px', color: '#000000', marginTop: '2px' }}>
           VENDOR COPY · ATTACH TO LAUNDRY SACK
         </div>
       </div>
@@ -806,8 +806,8 @@ export default function FinalBillView({ payload, onClose, inline }: FinalBillVie
           <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-800">Paper Roll Width:</span>
           <div className="flex items-center gap-1">
             {[
-              { label: '80mm (100%)', val: 1.0 },
-              { label: 'Compact (90%)', val: 0.9 },
+              { label: 'Full Sheet (100%)', val: 1.0 },
+              { label: '90% Centered', val: 0.9 },
               { label: '58mm (75%)', val: 0.75 }
             ].map((opt) => (
               <button
